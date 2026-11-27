@@ -1,0 +1,36 @@
+{
+  "name": "gameverse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n web,game-server -c cyan,magenta \"npm:dev:web\" \"npm:dev:game-server\"",
+    "dev:web": "vite --host 0.0.0.0",
+    "dev:game-server": "npm --prefix game-server run dev",
+    "prebuild": "npm --prefix game-server install",
+    "build": "tsc -b && vite build && npm --prefix game-server run build",
+    "start": "node scripts/serve-web.mjs",
+    "start:game-server": "npm --prefix game-server start",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc -b --pretty"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "blockly": "^13.5.0",
+    "fengari": "^0.1.5",
+    "js-interpreter": "^6.0.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "skulpt": "^1.2.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.5"
+  }
+}
